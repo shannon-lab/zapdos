@@ -1,0 +1,300 @@
+<!DOCTYPE html><head><meta charset="UTF-8"><title>FVAdvectedMinmodWeightBased | Zapdos</title><link href="../../contrib/materialize/materialize.min.css" type="text/css" rel="stylesheet" media="screen,projection"></link><link href="../../contrib/prism/prism.min.css" type="text/css" rel="stylesheet"></link><link href="../../css/moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/devel_moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/alert_moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/content_moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/sqa_moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/civet_moose.css" type="text/css" rel="stylesheet"></link><link href="../../contrib/katex/katex.min.css" type="text/css" rel="stylesheet"></link><link href="../../css/katex_moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/zapdos.css" type="text/css" rel="stylesheet"></link><script type="text/javascript" src="../../contrib/jquery/jquery.min.js"></script><script type="text/javascript" src="../../contrib/katex/katex.min.js"></script></head><body><div class="page-wrap"><header><nav><div class="nav-wrapper container"><a href="../../index.html" class="left moose-logo hide-on-med-and-down" id="home-button">Zapdos</a><a href="https://github.com/shannon-lab/zapdos" class="right"><img src="../../media/framework/github-logo.png" alt="GitHub wordmark" class="github-mark"></img><img src="../../media/framework/github-mark.png" alt="GitHub logo" class="github-logo"></img></a><ul class="right hide-on-med-and-down"><li><a href="#!" class="dropdown-trigger" data-target="998fe69f-3483-4bbf-8af1-84890fbbd236" data-constrainWidth="false">Getting Started<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="#!" class="dropdown-trigger" data-target="eb08d828-a17f-4cfe-87c5-a02fc55296e4" data-constrainWidth="false">Documentation<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="#!" class="dropdown-trigger" data-target="3f75da59-3afe-4133-a7bf-e96627d6da31" data-constrainWidth="false">Help<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="../../citing.html">Citing</a></li></ul><a href="#" class="sidenav-trigger" data-target="df825ac1-fb7c-4b00-ba3b-ea83f9b732d6"><i class="material-icons">menu</i></a><ul class="sidenav" id="df825ac1-fb7c-4b00-ba3b-ea83f9b732d6"><li><a href="#!" class="dropdown-trigger" data-target="ce779f2c-4f95-49ac-b3b6-f28db728d72e" data-constrainWidth="false">Getting Started<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="#!" class="dropdown-trigger" data-target="8a69a8b9-8370-47f8-a5fe-c131b059e01c" data-constrainWidth="false">Documentation<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="#!" class="dropdown-trigger" data-target="d518e0b7-674c-4cfc-ad84-d55a0904e5a7" data-constrainWidth="false">Help<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="../../citing.html">Citing</a></li></ul><a href="#moose-search" class="modal-trigger"><i class="material-icons">search</i></a></div><ul class="dropdown-content" id="998fe69f-3483-4bbf-8af1-84890fbbd236"><li><a href="../../getting_started/installation.html">Installation</a></li><li><a href="../../getting_started/using_zapdos.html">Using Zapdos</a></li><li><a href="../../getting_started/zapdos_meshing.html">Generating Meshes</a></li><li><a href="../../tutorial/index.html">Tutorial Slides</a></li></ul><ul class="dropdown-content" id="eb08d828-a17f-4cfe-87c5-a02fc55296e4"><li><a href="../../syntax/zapdos_only.html">Zapdos Input Syntax</a></li><li><a href="../../syntax/index.html">Complete Code Syntax</a></li><li><a href="https://mooseframework.inl.gov/docs/doxygen/moose/classes.html">MOOSE Doxygen</a></li><li><a href="https://mooseframework.inl.gov/docs/doxygen/libmesh/classes.html">libMesh Doxygen</a></li><li><a href="../../a-to-z.html">Zapdos A to Z Index</a></li><li><a href="../../examples/crane_examples.html">CRANE Examples</a></li><li><a href="../../development/contributing.html">Contributing Guidelines</a></li><li><a href="../../development/code_standards.html">Code Standards</a></li><li><a href="../../publications.html">List of Publications</a></li></ul><ul class="dropdown-content" id="3f75da59-3afe-4133-a7bf-e96627d6da31"><li><a href="https://github.com/shannon-lab/zapdos/discussions">Zapdos Discussions Forum</a></li><li><a href="../../development/zapdos_developer_info.html">Zapdos Developer Information</a></li><li><a href="https://github.com/idaholab/moose/discussions">MOOSE Discussions Forum</a></li><li><a href="https://mooseframework.inl.gov/">MOOSE Homepage</a></li><li><a href="../../development/moose_developer_info.html">MOOSE Developer Information</a></li></ul><ul class="dropdown-content" id="ce779f2c-4f95-49ac-b3b6-f28db728d72e"><li><a href="../../getting_started/installation.html">Installation</a></li><li><a href="../../getting_started/using_zapdos.html">Using Zapdos</a></li><li><a href="../../getting_started/zapdos_meshing.html">Generating Meshes</a></li><li><a href="../../tutorial/index.html">Tutorial Slides</a></li></ul><ul class="dropdown-content" id="8a69a8b9-8370-47f8-a5fe-c131b059e01c"><li><a href="../../syntax/zapdos_only.html">Zapdos Input Syntax</a></li><li><a href="../../syntax/index.html">Complete Code Syntax</a></li><li><a href="https://mooseframework.inl.gov/docs/doxygen/moose/classes.html">MOOSE Doxygen</a></li><li><a href="https://mooseframework.inl.gov/docs/doxygen/libmesh/classes.html">libMesh Doxygen</a></li><li><a href="../../a-to-z.html">Zapdos A to Z Index</a></li><li><a href="../../examples/crane_examples.html">CRANE Examples</a></li><li><a href="../../development/contributing.html">Contributing Guidelines</a></li><li><a href="../../development/code_standards.html">Code Standards</a></li><li><a href="../../publications.html">List of Publications</a></li></ul><ul class="dropdown-content" id="d518e0b7-674c-4cfc-ad84-d55a0904e5a7"><li><a href="https://github.com/shannon-lab/zapdos/discussions">Zapdos Discussions Forum</a></li><li><a href="../../development/zapdos_developer_info.html">Zapdos Developer Information</a></li><li><a href="https://github.com/idaholab/moose/discussions">MOOSE Discussions Forum</a></li><li><a href="https://mooseframework.inl.gov/">MOOSE Homepage</a></li><li><a href="../../development/moose_developer_info.html">MOOSE Developer Information</a></li></ul></nav><div class="modal modal-fixed-footer moose-search-modal" id="moose-search"><div class="modal-content container moose-search-modal-content"><div class="row"><div class="col l12"><div class="input-field"><input type_="text" onkeyup="mooseSearch()" placeholder="/index.md" id="moose-search-box"></input></div></div><div><div class="col s12" id="moose-search-results"></div></div></div></div><div class="modal-footer"><a href="#!" class="modal-close btn-flat">Close</a></div></div></header><main class="main"><div class="container"><div class="row"><div class="col hide-on-med-and-down l12"><nav class="breadcrumb-nav"><div class="nav-wrapper"><a href=".." class="breadcrumb">source</a><span class="breadcrumb">fvinterpolationmethods</span><a href="#" class="breadcrumb">FVAdvectedMinmodWeightBased</a></div></nav></div></div><div class="row"><div class="moose-content col s12 m12 l10"><section id="497f2067-7920-4e66-8de4-8b3ba4d5cd0f" data-section-level="1" data-section-text="FVAdvectedMinmodWeightBased"><h1 id="fvadvectedminmodweightbased">FVAdvectedMinmodWeightBased</h1><section class="scrollspy" id="9d773bed-c2cd-4bca-8345-a6ce40148acb" data-section-level="2" data-section-text="Overview"><h2 id="overview">Overview</h2><p>This object provides a second-order, Total Variation Diminishing (TVD)-style scheme for interpolating a cell-centered advected quantity to a finite-volume face on unstructured grids. It is formulated as a <em>limited blending weight</em> between upwind and linear (geometric) interpolation, so it can be assembled using only two-cell (elem/neighbor) matrix weights (<a href="#moukalled2016finite">Moukalled et al. (2016)</a>, <a href="#jasak1996error">Jasak (1996)</a>, <a href="#greenshieldsweller2022">Greenshields and Weller (2022)</a>, <a href="#harten1997">Harten (1997)</a>).</p><p>Let <span class="moose-katex-inline-equation" id="moose-equation-dd54a0b0-4e31-47ca-9b50-daae69f72770"><script>var element = document.getElementById("moose-equation-dd54a0b0-4e31-47ca-9b50-daae69f72770");katex.render("\\phi_U", element, {displayMode:false,throwOnError:false});</script></span> and <span class="moose-katex-inline-equation" id="moose-equation-2852b185-e8f1-40d1-bb6d-523b68e50047"><script>var element = document.getElementById("moose-equation-2852b185-e8f1-40d1-bb6d-523b68e50047");katex.render("\\phi_D", element, {displayMode:false,throwOnError:false});</script></span> denote the upwind and downwind cell-centered values on a face (as determined by the sign of the face mass flux). The face value is written in a Normalized Variable Diagram (NVD) / Greenshields-type blending form (<a href="#greenshieldsweller2022">Greenshields and Weller (2022)</a>, <a href="#jasak1996error">Jasak (1996)</a>):</p><span class="moose-katex-block-equation"><span class="moose-katex-equation table-cell" id="moose-equation-56b69ef3-860d-441e-8c43-d29facb6917b"></span><script>var element = document.getElementById("moose-equation-56b69ef3-860d-441e-8c43-d29facb6917b");katex.render("\\phi_f = (1-g)\\,\\phi_U + g\\,\\phi_D,", element, {displayMode:true,throwOnError:false});</script></span><p>where <span class="moose-katex-inline-equation" id="moose-equation-c3cfffd9-e6e0-422f-bd53-0bd1d15849cf"><script>var element = document.getElementById("moose-equation-c3cfffd9-e6e0-422f-bd53-0bd1d15849cf");katex.render("g", element, {displayMode:false,throwOnError:false});</script></span> controls how much downwind information is admitted. This method computes</p><span class="moose-katex-block-equation"><span class="moose-katex-equation table-cell" id="moose-equation-3f2917c7-2bfe-4f34-9fe9-82aa479c67eb"></span><script>var element = document.getElementById("moose-equation-3f2917c7-2bfe-4f34-9fe9-82aa479c67eb");katex.render("g = \\alpha\\,\\beta(r_f)\\,(1-w_f),", element, {displayMode:true,throwOnError:false});</script></span><p>with:</p><ul class="browser-default"><li><p><span class="moose-katex-inline-equation" id="moose-equation-d0afa968-3d16-483f-a4bf-ebca054f99b8"><script>var element = document.getElementById("moose-equation-d0afa968-3d16-483f-a4bf-ebca054f99b8");katex.render("\\alpha", element, {displayMode:false,throwOnError:false});</script></span> the user scaling factor (<a href="#f63e1314-9c33-4f80-9861-95637e451425" class="moose-modal-link modal-trigger">&quot;blending_factor&quot;</a>). <span class="moose-katex-inline-equation" id="moose-equation-e56ad400-e4f8-456e-a3ac-2b8f4b6afc56"><script>var element = document.getElementById("moose-equation-e56ad400-e4f8-456e-a3ac-2b8f4b6afc56");katex.render("\\alpha=0", element, {displayMode:false,throwOnError:false});</script></span> gives pure upwind; <span class="moose-katex-inline-equation" id="moose-equation-e96b7743-ccbb-45a2-abb6-625f5a7ef5c1"><script>var element = document.getElementById("moose-equation-e96b7743-ccbb-45a2-abb6-625f5a7ef5c1");katex.render("\\alpha=1", element, {displayMode:false,throwOnError:false});</script></span> gives the full limited blending. Values <span class="moose-katex-inline-equation" id="moose-equation-4136b731-4288-4458-b1d9-361a5be9c77d"><script>var element = document.getElementById("moose-equation-4136b731-4288-4458-b1d9-361a5be9c77d");katex.render("<1", element, {displayMode:false,throwOnError:false});</script></span> can be useful for improving robustness of fully implicit solves. </p></li><li><p><span class="moose-katex-inline-equation" id="moose-equation-8ad98a38-9e6f-4ea0-add6-f0d8e2173f84"><script>var element = document.getElementById("moose-equation-8ad98a38-9e6f-4ea0-add6-f0d8e2173f84");katex.render("w_f", element, {displayMode:false,throwOnError:false});</script></span> the geometric <em>linear-interpolation</em> weight associated with the upwind cell. On a uniform orthogonal mesh, <span class="moose-katex-inline-equation" id="moose-equation-1a82ea5a-b42c-46d7-bad7-25038b6e3523"><script>var element = document.getElementById("moose-equation-1a82ea5a-b42c-46d7-bad7-25038b6e3523");katex.render("w_f=\\tfrac{1}{2}", element, {displayMode:false,throwOnError:false});</script></span> and the linear scheme is recovered when <span class="moose-katex-inline-equation" id="moose-equation-80ffce6b-155e-4508-b61f-e79121790987"><script>var element = document.getElementById("moose-equation-80ffce6b-155e-4508-b61f-e79121790987");katex.render("g=1-w_f", element, {displayMode:false,throwOnError:false});</script></span>. </p></li><li><p><span class="moose-katex-inline-equation" id="moose-equation-3b0e0d55-eaa4-4423-9831-9027c9b296d7"><script>var element = document.getElementById("moose-equation-3b0e0d55-eaa4-4423-9831-9027c9b296d7");katex.render("\\beta(r_f)", element, {displayMode:false,throwOnError:false});</script></span> the limiter coefficient computed from a smoothness indicator <span class="moose-katex-inline-equation" id="moose-equation-a61eeec0-e8eb-4a82-9ee3-97214b49a3a5"><script>var element = document.getElementById("moose-equation-a61eeec0-e8eb-4a82-9ee3-97214b49a3a5");katex.render("r_f", element, {displayMode:false,throwOnError:false});</script></span> that compares upwind and downwind variation.</p></li></ul><p>When <a href="#224adac8-afd9-4e89-aade-e02c2ac62f1c" class="moose-modal-link modal-trigger">&quot;limit_to_linear&quot;</a> is enabled (default), the blending is additionally constrained so the scheme is never more downwind-biased than linear interpolation:</p><span class="moose-katex-block-equation"><span class="moose-katex-equation table-cell" id="moose-equation-624084ca-3ac2-4661-ba81-6b4b85117aea"></span><script>var element = document.getElementById("moose-equation-624084ca-3ac2-4661-ba81-6b4b85117aea");katex.render("0 \\le g \\le 1-w_f.", element, {displayMode:true,throwOnError:false});</script></span><p>For unstructured grids, <span class="moose-katex-inline-equation" id="moose-equation-7e7aab69-8009-4703-86e8-da5b6d08b8fa"><script>var element = document.getElementById("moose-equation-7e7aab69-8009-4703-86e8-da5b6d08b8fa");katex.render("r_f", element, {displayMode:false,throwOnError:false});</script></span> is typically formed using a virtual upwind state built from the upwind cell gradient and the vector connecting neighboring cell centroids (see <a href="#moukalled2016finite">Moukalled et al. (2016)</a>). In smooth regions (<span class="moose-katex-inline-equation" id="moose-equation-202af7b2-aaf6-420d-9e78-b7d35b7b0929"><script>var element = document.getElementById("moose-equation-202af7b2-aaf6-420d-9e78-b7d35b7b0929");katex.render("r_f\\approx 1", element, {displayMode:false,throwOnError:false});</script></span>), <span class="moose-katex-inline-equation" id="moose-equation-3e8b94fc-92ad-4974-b2da-2dd68079f499"><script>var element = document.getElementById("moose-equation-3e8b94fc-92ad-4974-b2da-2dd68079f499");katex.render("\\beta\\approx 1", element, {displayMode:false,throwOnError:false});</script></span> and the method approaches linear interpolation. At local extrema or discontinuities (<span class="moose-katex-inline-equation" id="moose-equation-9981388f-162a-4c9a-add5-d5e0945f46de"><script>var element = document.getElementById("moose-equation-9981388f-162a-4c9a-add5-d5e0945f46de");katex.render("r_f\\le 0", element, {displayMode:false,throwOnError:false});</script></span>), <span class="moose-katex-inline-equation" id="moose-equation-08694586-d5fa-4318-a3ac-775566f9cc5f"><script>var element = document.getElementById("moose-equation-08694586-d5fa-4318-a3ac-775566f9cc5f");katex.render("\\beta=0", element, {displayMode:false,throwOnError:false});</script></span> and the method reverts to upwind, suppressing non-physical oscillations. </p><p>For minmod, the limiter function is</p><span class="moose-katex-block-equation"><span class="moose-katex-equation table-cell" id="moose-equation-c9141ea2-e892-449a-87d0-14a673118f42"></span><script>var element = document.getElementById("moose-equation-c9141ea2-e892-449a-87d0-14a673118f42");katex.render("\\beta(r_f)=\\max\\!\\left(0,\\,\\min(1, r_f)\\right).", element, {displayMode:true,throwOnError:false});</script></span><p>Minmod is generally more diffusive than van Leer (it reduces high-order blending more aggressively), but it is often more robust near steep gradients. For limiter theory and available limiter definitions in MOOSE, see <a href="../../syntax/Limiters/index.html">Limiters</a>.</p></section><section class="scrollspy" id="ecf7a416-1b17-4eb4-839c-20106d4afd9b" data-section-level="2" data-section-text="Example Syntax"><h2 id="example-syntax">Example Syntax</h2><p>Declare the interpolation method in <code>[FVInterpolationMethods]</code>:</p><pre style="max-height:350px;"><code class="language-moose">  [nvd_minmod]
+    type = FVAdvectedMinmodWeightBased
+    blending_factor = 0.75
+  []</code></pre><a class="moose-source-filename tooltipped modal-trigger" href="#9faa96e2-8b85-4355-8623-195701b23d99">(moose/test/tests/linearfvkernels/advection/diagonal-step-2d.i)</a><p>Use it in a linear FV advection kernel via <a href="#342f5d8b-1790-491d-afda-d74e52cd531b" class="moose-modal-link modal-trigger">&quot;advected_interp_method_name&quot;</a>:</p><pre style="max-height:350px;"><code class="language-moose">  [advection]
+    type = LinearFVAdvection
+    variable = u
+    velocity = &quot;1 1 0&quot;
+    advected_interp_method_name = nvd_minmod
+  []</code></pre><a class="moose-source-filename tooltipped modal-trigger" href="#01ec2293-d908-4f2b-a241-eb671a22b6a0">(moose/test/tests/linearfvkernels/advection/diagonal-step-2d.i)</a></section><section class="scrollspy" id="39740ec9-6128-4bd7-9e1d-f80722647f1f" data-section-level="2" data-section-text="Input Parameters"><h2 id="input-parameters">Input Parameters</h2><section id="f68ded29-bab1-4617-9c0e-0bb2c81cf76c" data-section-level="3" data-section-text="Optional Parameters" data-details-open="open"><details class="moose-section-content" open="open"><ul class="collapsible" data-collapsible="expandable"><li><div class="collapsible-header"><span class="moose-parameter-name">blending_factor</span><span class="moose-parameter-header-default">1</span><span class="moose-parameter-header-description">Scales the high-order blending strength; 0 gives pure upwind, 1 gives the full limited blending. Values < 1 can improve linear solver robustness for fully implicit assembly.</span></div><div class="collapsible-body"><p class="moose-parameter-description-default"><span>Default:</span>1</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>Real</p><p class="moose-parameter-description-doc-unit"><span>Unit:</span>(no unit assumed)</p><p class="moose-parameter-description-doc-range"><span>Range:</span>blending_factor>=0 & blending_factor<=1</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Scales the high-order blending strength; 0 gives pure upwind, 1 gives the full limited blending. Values < 1 can improve linear solver robustness for fully implicit assembly.</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">limit_to_linear</span><span class="moose-parameter-header-default">True</span><span class="moose-parameter-header-description">Whether to limit the scheme to be no more downwind-biased than linear interpolation.</span></div><div class="collapsible-body"><p class="moose-parameter-description-default"><span>Default:</span>True</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>bool</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Whether to limit the scheme to be no more downwind-biased than linear interpolation.</p></div></li></ul><summary><h3 data-details-open="open"><span class="moose-section-icon"></span>Optional Parameters</h3></summary></details></section><section id="08b3bef1-6fa8-4b89-8664-7a53997faa0e" data-section-level="3" data-section-text="Advanced Parameters" data-details-open="close"><details class="moose-section-content"><ul class="collapsible" data-collapsible="expandable"><li><div class="collapsible-header"><span class="moose-parameter-name">control_tags</span><span class="moose-parameter-header-description">Adds user-defined labels for accessing object parameters via control logic.</span></div><div class="collapsible-body"><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>std::vector&lt;std::string&gt;</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Adds user-defined labels for accessing object parameters via control logic.</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">enable</span><span class="moose-parameter-header-default">True</span><span class="moose-parameter-header-description">Set the enabled status of the MooseObject.</span></div><div class="collapsible-body"><p class="moose-parameter-description-default"><span>Default:</span>True</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>bool</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Set the enabled status of the MooseObject.</p></div></li></ul><summary><h3 data-details-open="close"><span class="moose-section-icon"></span>Advanced Parameters</h3></summary></details></section></section><section class="scrollspy" id="904d8075-8dda-4b0d-be4f-9c1b509b5395" data-section-level="2" data-section-text="References"><h2 id="references">References</h2><div class="moose-bibliography"><ol><li id="greenshieldsweller2022">Christopher Greenshields and Henry Weller.
+<em>Notes on Computational Fluid Dynamics: General Principles</em>.
+CFD Direct Ltd, Reading, UK, 2022.<a href="#520d6410-f199-45ac-9e3e-5eedfd4d56ce" class="modal-trigger moose-bibtex-modal" style="padding-left:10px;">[Export]</a><div class="modal" id="520d6410-f199-45ac-9e3e-5eedfd4d56ce"><div class="modal-content"><h6>BibTeX</h6><pre style="line-height:1.25;"><code class="language-latex">@book{greenshieldsweller2022,
+    author = "Greenshields, Christopher and Weller, Henry",
+    title = "Notes on Computational Fluid Dynamics: General Principles",
+    year = "2022",
+    publisher = "CFD Direct Ltd",
+    address = "Reading, UK"
+}
+</code></pre><h6>RIS</h6><pre style="line-height:1.25;"><code class="language-none">TY  - BOOK
+AU  - Greenshields, Christopher
+AU  - Weller, Henry
+TI  - Notes on Computational Fluid Dynamics: General Principles
+PY  - 2022
+PB  - CFD Direct Ltd
+CY  - Reading, UK
+ER  - </code></pre><h6>Plain Text</h6><pre style="line-height:1.25;"><code class="language-none">Christopher Greenshields and Henry Weller. Notes on Computational Fluid Dynamics: General Principles. CFD Direct Ltd, Reading, UK, 2022.</code></pre></div></div></li><li id="harten1997">Ami Harten.
+High resolution schemes for hyperbolic conservation laws.
+<em>Journal of computational physics</em>, 135(2):260–278, 1997.<a href="#de66cc1d-29ef-4a51-aca6-c1f819dc652b" class="modal-trigger moose-bibtex-modal" style="padding-left:10px;">[Export]</a><div class="modal" id="de66cc1d-29ef-4a51-aca6-c1f819dc652b"><div class="modal-content"><h6>BibTeX</h6><pre style="line-height:1.25;"><code class="language-latex">@article{harten1997,
+    author = "Harten, Ami",
+    title = "High resolution schemes for hyperbolic conservation laws",
+    journal = "Journal of computational physics",
+    volume = "135",
+    number = "2",
+    pages = "260--278",
+    year = "1997",
+    publisher = "Elsevier"
+}
+</code></pre><h6>RIS</h6><pre style="line-height:1.25;"><code class="language-none">TY  - JOUR
+AU  - Harten, Ami
+TI  - High resolution schemes for hyperbolic conservation laws
+JO  - Journal of computational physics
+PY  - 1997
+VL  - 135
+IS  - 2
+PB  - Elsevier
+SP  - 260
+EP  - 278
+ER  - </code></pre><h6>Plain Text</h6><pre style="line-height:1.25;"><code class="language-none">Ami Harten. High resolution schemes for hyperbolic conservation laws. Journal of computational physics, 135(2):260–278, 1997.</code></pre></div></div></li><li id="jasak1996error">Hrvoje Jasak.
+<em>Error analysis and estimation for the finite volume method with applications to fluid flows.</em>
+PhD thesis, Imperial College London (University of London), 1996.<a href="#792d925e-1f96-49d9-a34f-889f131f9c0b" class="modal-trigger moose-bibtex-modal" style="padding-left:10px;">[Export]</a><div class="modal" id="792d925e-1f96-49d9-a34f-889f131f9c0b"><div class="modal-content"><h6>BibTeX</h6><pre style="line-height:1.25;"><code class="language-latex">@phdthesis{jasak1996error,
+    author = "Jasak, Hrvoje",
+    title = "Error analysis and estimation for the finite volume method with applications to fluid flows.",
+    year = "1996",
+    school = "Imperial College London (University of London)"
+}
+</code></pre><h6>RIS</h6><pre style="line-height:1.25;"><code class="language-none">TY  - THES
+AU  - Jasak, Hrvoje
+TI  - Error analysis and estimation for the finite volume method with applications to fluid flows.
+PY  - 1996
+ER  - </code></pre><h6>Plain Text</h6><pre style="line-height:1.25;"><code class="language-none">Hrvoje Jasak. Error analysis and estimation for the finite volume method with applications to fluid flows. PhD thesis, Imperial College London (University of London), 1996.</code></pre></div></div></li><li id="moukalled2016finite">Fadl Moukalled, L&nbsp;Mangani, Marwan Darwish, and others.
+<em>The finite volume method in computational fluid dynamics</em>.
+Volume&nbsp;6.
+Springer, 2016.<a href="#2848945d-9be2-42e9-a681-ae575153a150" class="modal-trigger moose-bibtex-modal" style="padding-left:10px;">[Export]</a><div class="modal" id="2848945d-9be2-42e9-a681-ae575153a150"><div class="modal-content"><h6>BibTeX</h6><pre style="line-height:1.25;"><code class="language-latex">@book{moukalled2016finite,
+    author = "Moukalled, Fadl and Mangani, L and Darwish, Marwan and others",
+    title = "The finite volume method in computational fluid dynamics",
+    volume = "6",
+    year = "2016",
+    publisher = "Springer"
+}
+</code></pre><h6>RIS</h6><pre style="line-height:1.25;"><code class="language-none">TY  - BOOK
+AU  - Moukalled, Fadl
+AU  - Mangani, L
+AU  - Darwish, Marwan
+AU  - others
+TI  - The finite volume method in computational fluid dynamics
+PY  - 2016
+VL  - 6
+PB  - Springer
+ER  - </code></pre><h6>Plain Text</h6><pre style="line-height:1.25;"><code class="language-none">Fadl Moukalled, L Mangani, Marwan Darwish, and others. The finite volume method in computational fluid dynamics. Volume 6. Springer, 2016.</code></pre></div></div></li></ol></div></section></section><div class="moose-modal modal" id="f63e1314-9c33-4f80-9861-95637e451425"><div class="modal-content"><h4>blending_factor</h4><p class="moose-parameter-description-default"><span>Default:</span>1</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>Real</p><p class="moose-parameter-description-doc-unit"><span>Unit:</span>(no unit assumed)</p><p class="moose-parameter-description-doc-range"><span>Range:</span>blending_factor>=0 & blending_factor<=1</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Scales the high-order blending strength; 0 gives pure upwind, 1 gives the full limited blending. Values < 1 can improve linear solver robustness for fully implicit assembly.</p></div></div><div class="moose-modal modal" id="224adac8-afd9-4e89-aade-e02c2ac62f1c"><div class="modal-content"><h4>limit_to_linear</h4><p class="moose-parameter-description-default"><span>Default:</span>True</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>bool</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Whether to limit the scheme to be no more downwind-biased than linear interpolation.</p></div></div><div class="moose-modal modal" id="9faa96e2-8b85-4355-8623-195701b23d99"><div class="modal-content"><h4>(moose/test/tests/linearfvkernels/advection/diagonal-step-2d.i)</h4><pre style="max-height:350px;"><code class="language-moose">[Mesh]
+  [gmg]
+    type = GeneratedMeshGenerator
+    dim = 2
+    nx = 51
+    ny = 51
+  []
+  # Prevent test diffing on distributed parallel element numbering
+  allow_renumbering = false
+[]
+
+[Problem]
+  linear_sys_names = &#x27;u_sys&#x27;
+[]
+
+[Variables]
+  [u]
+    type = MooseLinearVariableFVReal
+    solver_sys = &#x27;u_sys&#x27;
+    initial_condition = 0.5
+  []
+[]
+
+[FVInterpolationMethods]
+  [upwind]
+    type = FVAdvectedUpwind
+  []
+  [average]
+    type = FVGeometricAverage
+  []
+  [muscl]
+    type = FVAdvectedMUSCLDeferredCorrection
+    deferred_correction_factor = 1.0
+  []
+  [nvd_vanleer]
+    type = FVAdvectedVanLeerWeightBased
+    blending_factor = 0.75
+  []
+  [nvd_minmod]
+    type = FVAdvectedMinmodWeightBased
+    blending_factor = 0.75
+  []
+[]
+
+[LinearFVKernels]
+  [advection]
+    type = LinearFVAdvection
+    variable = u
+    velocity = &quot;1 1 0&quot;
+    advected_interp_method_name = nvd_minmod
+  []
+[]
+
+[LinearFVBCs]
+  [left_inflow]
+    type = LinearFVAdvectionDiffusionFunctorDirichletBC
+    variable = u
+    boundary = left
+    functor = 0.5
+  []
+  [bottom_inflow]
+    type = LinearFVAdvectionDiffusionFunctorDirichletBC
+    variable = u
+    boundary = bottom
+    functor = 1
+  []
+  [outflow]
+    type = LinearFVAdvectionDiffusionOutflowBC
+    variable = u
+    boundary = &#x27;right top&#x27;
+    use_two_term_expansion = true
+  []
+[]
+
+[VectorPostprocessors]
+  [diag_sample]
+    type = LineValueSampler
+    variable = u
+    start_point = &#x27;1.0 0 0&#x27;
+    end_point = &#x27;0 1.0 0&#x27;
+    num_points = 101
+    sort_by = id
+    warn_discontinuous_face_values = false
+    execute_on = TIMESTEP_END
+  []
+[]
+
+[Convergence]
+  [linear]
+    type = IterationCountConvergence
+    max_iterations = 50
+    converge_at_max_iterations = true
+  []
+[]
+
+[Executioner]
+  type = Steady
+  system_names = u_sys
+  l_tol = 1e-12
+  multi_system_fixed_point = true
+  multi_system_fixed_point_convergence = linear
+  multi_system_fixed_point_relaxation_factor = 0.3
+  petsc_options_iname = &#x27;-pc_type -pc_factor_shift_type -pc_factor_shift_amount -pc_factor_mat_solver_type -mat_mumps_icntl_14 -mat_mumps_icntl_20&#x27;
+  petsc_options_value = &#x27;lu       NONZERO               1e-12                     mumps                    50                  0&#x27;
+[]
+
+[Outputs]
+  csv = true
+  exodus = true
+  execute_on = TIMESTEP_END
+[]
+</code></pre></div><div class="modal-footer"><a class="modal-close btn-flat">Close</a></div></div><div class="moose-modal modal" id="342f5d8b-1790-491d-afda-d74e52cd531b"><div class="modal-content"><h4>advected_interp_method_name</h4><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>InterpolationMethodName</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Name of the FVInterpolationMethod to use for the advected quantity.</p></div></div><div class="moose-modal modal" id="01ec2293-d908-4f2b-a241-eb671a22b6a0"><div class="modal-content"><h4>(moose/test/tests/linearfvkernels/advection/diagonal-step-2d.i)</h4><pre style="max-height:350px;"><code class="language-moose">[Mesh]
+  [gmg]
+    type = GeneratedMeshGenerator
+    dim = 2
+    nx = 51
+    ny = 51
+  []
+  # Prevent test diffing on distributed parallel element numbering
+  allow_renumbering = false
+[]
+
+[Problem]
+  linear_sys_names = &#x27;u_sys&#x27;
+[]
+
+[Variables]
+  [u]
+    type = MooseLinearVariableFVReal
+    solver_sys = &#x27;u_sys&#x27;
+    initial_condition = 0.5
+  []
+[]
+
+[FVInterpolationMethods]
+  [upwind]
+    type = FVAdvectedUpwind
+  []
+  [average]
+    type = FVGeometricAverage
+  []
+  [muscl]
+    type = FVAdvectedMUSCLDeferredCorrection
+    deferred_correction_factor = 1.0
+  []
+  [nvd_vanleer]
+    type = FVAdvectedVanLeerWeightBased
+    blending_factor = 0.75
+  []
+  [nvd_minmod]
+    type = FVAdvectedMinmodWeightBased
+    blending_factor = 0.75
+  []
+[]
+
+[LinearFVKernels]
+  [advection]
+    type = LinearFVAdvection
+    variable = u
+    velocity = &quot;1 1 0&quot;
+    advected_interp_method_name = nvd_minmod
+  []
+[]
+
+[LinearFVBCs]
+  [left_inflow]
+    type = LinearFVAdvectionDiffusionFunctorDirichletBC
+    variable = u
+    boundary = left
+    functor = 0.5
+  []
+  [bottom_inflow]
+    type = LinearFVAdvectionDiffusionFunctorDirichletBC
+    variable = u
+    boundary = bottom
+    functor = 1
+  []
+  [outflow]
+    type = LinearFVAdvectionDiffusionOutflowBC
+    variable = u
+    boundary = &#x27;right top&#x27;
+    use_two_term_expansion = true
+  []
+[]
+
+[VectorPostprocessors]
+  [diag_sample]
+    type = LineValueSampler
+    variable = u
+    start_point = &#x27;1.0 0 0&#x27;
+    end_point = &#x27;0 1.0 0&#x27;
+    num_points = 101
+    sort_by = id
+    warn_discontinuous_face_values = false
+    execute_on = TIMESTEP_END
+  []
+[]
+
+[Convergence]
+  [linear]
+    type = IterationCountConvergence
+    max_iterations = 50
+    converge_at_max_iterations = true
+  []
+[]
+
+[Executioner]
+  type = Steady
+  system_names = u_sys
+  l_tol = 1e-12
+  multi_system_fixed_point = true
+  multi_system_fixed_point_convergence = linear
+  multi_system_fixed_point_relaxation_factor = 0.3
+  petsc_options_iname = &#x27;-pc_type -pc_factor_shift_type -pc_factor_shift_amount -pc_factor_mat_solver_type -mat_mumps_icntl_14 -mat_mumps_icntl_20&#x27;
+  petsc_options_value = &#x27;lu       NONZERO               1e-12                     mumps                    50                  0&#x27;
+[]
+
+[Outputs]
+  csv = true
+  exodus = true
+  execute_on = TIMESTEP_END
+[]
+</code></pre></div><div class="modal-footer"><a class="modal-close btn-flat">Close</a></div></div></div><div class="col hide-on-med-and-down l2"><div class="toc-wrapper pin-top"><ul class="section table-of-contents"><li><a href="#9d773bed-c2cd-4bca-8345-a6ce40148acb" class="tooltipped" data-position="left" data-tooltip="Overview">Overview</a></li><li><a href="#ecf7a416-1b17-4eb4-839c-20106d4afd9b" class="tooltipped" data-position="left" data-tooltip="Example Syntax">Example Syntax</a></li><li><a href="#39740ec9-6128-4bd7-9e1d-f80722647f1f" class="tooltipped" data-position="left" data-tooltip="Input Parameters">Input Parameters</a></li><li><a href="#904d8075-8dda-4b0d-be4f-9c1b509b5395" class="tooltipped" data-position="left" data-tooltip="References">References</a></li></ul></div></div></div></div></main></div></body><script type="text/javascript" src="../../contrib/materialize/materialize.min.js"></script><script type="text/javascript" src="../../contrib/clipboard/clipboard.min.js"></script><script type="text/javascript" src="../../contrib/prism/prism.min.js"></script><script type="text/javascript" src="../../js/init.js"></script><script type="text/javascript" src="../../js/navigation.js"></script><script type="text/javascript" src="../../contrib/fuse/fuse.min.js"></script><script type="text/javascript" src="../../js/search_index.js"></script><script type="text/javascript" src="../../js/sqa_moose.js"></script><script type="text/javascript" src="../../js/moose_input_parser.js"></script>
