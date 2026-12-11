@@ -1,0 +1,572 @@
+<!DOCTYPE html><head><meta charset="UTF-8"><title>InterfaceReaction | Zapdos</title><link href="../../contrib/materialize/materialize.min.css" type="text/css" rel="stylesheet" media="screen,projection"></link><link href="../../contrib/prism/prism.min.css" type="text/css" rel="stylesheet"></link><link href="../../css/moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/devel_moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/alert_moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/content_moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/sqa_moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/civet_moose.css" type="text/css" rel="stylesheet"></link><link href="../../contrib/katex/katex.min.css" type="text/css" rel="stylesheet"></link><link href="../../css/katex_moose.css" type="text/css" rel="stylesheet"></link><link href="../../css/zapdos.css" type="text/css" rel="stylesheet"></link><script type="text/javascript" src="../../contrib/jquery/jquery.min.js"></script><script type="text/javascript" src="../../contrib/katex/katex.min.js"></script></head><body><div class="page-wrap"><header><nav><div class="nav-wrapper container"><a href="../../index.html" class="left moose-logo hide-on-med-and-down" id="home-button">Zapdos</a><a href="https://github.com/shannon-lab/zapdos" class="right"><img src="../../media/framework/github-logo.png" alt="GitHub wordmark" class="github-mark"></img><img src="../../media/framework/github-mark.png" alt="GitHub logo" class="github-logo"></img></a><ul class="right hide-on-med-and-down"><li><a href="#!" class="dropdown-trigger" data-target="208949a6-8652-4bfb-bca6-1493bd2b8b46" data-constrainWidth="false">Getting Started<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="#!" class="dropdown-trigger" data-target="f3715921-c3d9-40e7-a7a6-d6a745b28e0e" data-constrainWidth="false">Documentation<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="#!" class="dropdown-trigger" data-target="dda4aead-a461-46e7-893d-7d2c5964e555" data-constrainWidth="false">Help<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="../../citing.html">Citing</a></li></ul><a href="#" class="sidenav-trigger" data-target="ee460627-6250-4958-ba13-231db576a83c"><i class="material-icons">menu</i></a><ul class="sidenav" id="ee460627-6250-4958-ba13-231db576a83c"><li><a href="#!" class="dropdown-trigger" data-target="7cf24505-a3ee-45c3-bc63-2372dd2d032d" data-constrainWidth="false">Getting Started<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="#!" class="dropdown-trigger" data-target="258b09fd-6638-41b9-96c2-106322a040d6" data-constrainWidth="false">Documentation<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="#!" class="dropdown-trigger" data-target="b64c1653-4816-4049-8861-c3ca2eeb392d" data-constrainWidth="false">Help<i class="material-icons right">arrow_drop_down</i></a></li><li><a href="../../citing.html">Citing</a></li></ul><a href="#moose-search" class="modal-trigger"><i class="material-icons">search</i></a></div><ul class="dropdown-content" id="208949a6-8652-4bfb-bca6-1493bd2b8b46"><li><a href="../../getting_started/installation.html">Installation</a></li><li><a href="../../getting_started/using_zapdos.html">Using Zapdos</a></li><li><a href="../../getting_started/zapdos_meshing.html">Generating Meshes</a></li><li><a href="../../tutorial/index.html">Tutorial Slides</a></li></ul><ul class="dropdown-content" id="f3715921-c3d9-40e7-a7a6-d6a745b28e0e"><li><a href="../../syntax/zapdos_only.html">Zapdos Input Syntax</a></li><li><a href="../../syntax/index.html">Complete Code Syntax</a></li><li><a href="https://mooseframework.inl.gov/docs/doxygen/moose/classes.html">MOOSE Doxygen</a></li><li><a href="https://mooseframework.inl.gov/docs/doxygen/libmesh/classes.html">libMesh Doxygen</a></li><li><a href="../../a-to-z.html">Zapdos A to Z Index</a></li><li><a href="../../examples/crane_examples.html">CRANE Examples</a></li><li><a href="../../development/contributing.html">Contributing Guidelines</a></li><li><a href="../../development/code_standards.html">Code Standards</a></li><li><a href="../../publications.html">List of Publications</a></li></ul><ul class="dropdown-content" id="dda4aead-a461-46e7-893d-7d2c5964e555"><li><a href="https://github.com/shannon-lab/zapdos/discussions">Zapdos Discussions Forum</a></li><li><a href="../../development/zapdos_developer_info.html">Zapdos Developer Information</a></li><li><a href="https://github.com/idaholab/moose/discussions">MOOSE Discussions Forum</a></li><li><a href="https://mooseframework.inl.gov/">MOOSE Homepage</a></li><li><a href="../../development/moose_developer_info.html">MOOSE Developer Information</a></li></ul><ul class="dropdown-content" id="7cf24505-a3ee-45c3-bc63-2372dd2d032d"><li><a href="../../getting_started/installation.html">Installation</a></li><li><a href="../../getting_started/using_zapdos.html">Using Zapdos</a></li><li><a href="../../getting_started/zapdos_meshing.html">Generating Meshes</a></li><li><a href="../../tutorial/index.html">Tutorial Slides</a></li></ul><ul class="dropdown-content" id="258b09fd-6638-41b9-96c2-106322a040d6"><li><a href="../../syntax/zapdos_only.html">Zapdos Input Syntax</a></li><li><a href="../../syntax/index.html">Complete Code Syntax</a></li><li><a href="https://mooseframework.inl.gov/docs/doxygen/moose/classes.html">MOOSE Doxygen</a></li><li><a href="https://mooseframework.inl.gov/docs/doxygen/libmesh/classes.html">libMesh Doxygen</a></li><li><a href="../../a-to-z.html">Zapdos A to Z Index</a></li><li><a href="../../examples/crane_examples.html">CRANE Examples</a></li><li><a href="../../development/contributing.html">Contributing Guidelines</a></li><li><a href="../../development/code_standards.html">Code Standards</a></li><li><a href="../../publications.html">List of Publications</a></li></ul><ul class="dropdown-content" id="b64c1653-4816-4049-8861-c3ca2eeb392d"><li><a href="https://github.com/shannon-lab/zapdos/discussions">Zapdos Discussions Forum</a></li><li><a href="../../development/zapdos_developer_info.html">Zapdos Developer Information</a></li><li><a href="https://github.com/idaholab/moose/discussions">MOOSE Discussions Forum</a></li><li><a href="https://mooseframework.inl.gov/">MOOSE Homepage</a></li><li><a href="../../development/moose_developer_info.html">MOOSE Developer Information</a></li></ul></nav><div class="modal modal-fixed-footer moose-search-modal" id="moose-search"><div class="modal-content container moose-search-modal-content"><div class="row"><div class="col l12"><div class="input-field"><input type_="text" onkeyup="mooseSearch()" placeholder="/index.md" id="moose-search-box"></input></div></div><div><div class="col s12" id="moose-search-results"></div></div></div></div><div class="modal-footer"><a href="#!" class="modal-close btn-flat">Close</a></div></div></header><main class="main"><div class="container"><div class="row"><div class="col hide-on-med-and-down l12"><nav class="breadcrumb-nav"><div class="nav-wrapper"><a href=".." class="breadcrumb">source</a><span class="breadcrumb">interfacekernels</span><a href="#" class="breadcrumb">InterfaceReaction</a></div></nav></div></div><div class="row"><div class="moose-content col s12 m12 l10"><section id="bc575e0d-584c-4c5f-b743-9c50b27de3e1" data-section-level="1" data-section-text="InterfaceReaction"><h1 id="interfacereaction">InterfaceReaction</h1><section class="scrollspy" id="a85d229f-1c08-49ed-9d19-89241dfb23c2" data-section-level="2" data-section-text="Description"><h2 id="description">Description</h2><p>Specie M transports between two domains (domain 1 and domain 2), at the interface consider the following reaction is taking place:</p><p><span class="moose-katex-block-equation"><span class="moose-katex-equation table-cell" id="moose-equation-3aae59bb-ba4d-4772-8f51-bcb1184f1230"></span><script>var element = document.getElementById("moose-equation-3aae59bb-ba4d-4772-8f51-bcb1184f1230");katex.render("M(1)\\xrightleftharpoons[k_b]{k_f}M(2)", element, {displayMode:true,throwOnError:false});</script></span></p><p>With the first order reaction rate assuming a quasi-steady-state</p><p><span class="moose-katex-block-equation"><span class="moose-katex-equation table-cell" id="moose-equation-0dc577df-a88f-4268-9816-4e94b3a97026"></span><script>var element = document.getElementById("moose-equation-0dc577df-a88f-4268-9816-4e94b3a97026");katex.render("Reaction Rate = \\frac {\\partial C_1} {\\partial t} = k_f C_1 - k_b C_2 \\approx 0", element, {displayMode:true,throwOnError:false});</script></span></p><p>where <span class="moose-katex-inline-equation" id="moose-equation-132da094-d332-4513-ab55-a3bf2e3037de"><script>var element = document.getElementById("moose-equation-132da094-d332-4513-ab55-a3bf2e3037de");katex.render("C_1", element, {displayMode:false,throwOnError:false});</script></span> is the specie concentration in domain 1, <span class="moose-katex-inline-equation" id="moose-equation-363dad28-5953-4363-9d90-483dbe23c21e"><script>var element = document.getElementById("moose-equation-363dad28-5953-4363-9d90-483dbe23c21e");katex.render("C_2", element, {displayMode:false,throwOnError:false});</script></span> is the specie concentration in domain 2, <span class="moose-katex-inline-equation" id="moose-equation-bf9da571-bbf7-43a5-83fb-48235fafd966"><script>var element = document.getElementById("moose-equation-bf9da571-bbf7-43a5-83fb-48235fafd966");katex.render("k_f", element, {displayMode:false,throwOnError:false});</script></span> is the forward reaction coefficient, and <span class="moose-katex-inline-equation" id="moose-equation-81abc874-02fb-4651-b81e-a4c98cb0495c"><script>var element = document.getElementById("moose-equation-81abc874-02fb-4651-b81e-a4c98cb0495c");katex.render("k_b", element, {displayMode:false,throwOnError:false});</script></span> is the backward reaction coefficient. <code>InterfaceReaction</code> object is used to impose this condition. Associated kernel is:</p><p><a class="moose-source-filename tooltipped modal-trigger" href="#4f9d085e-ae95-4b13-a8e1-5927051ec1b6">(moose/framework/src/interfacekernels/InterfaceReaction.C)</a></p><p><a class="moose-source-filename tooltipped modal-trigger" href="#96162bbe-c916-4afc-a454-94bb505d2a68">(moose/framework/include/interfacekernels/InterfaceReaction.h)</a></p><p>In addition, fluxes are matched from both domains, this could be achieved by  <a href="../../syntax/InterfaceKernels/index.html"><code>InterfaceDiffusion</code></a>. </p><p>Both kernels at the interface work together to give full mathematical and physical meaning of the problem.</p><p>Two examples (steady-state and transient-state) are shown in the MOOSE test directory, </p><p><a class="moose-source-filename tooltipped modal-trigger" href="#fd56d822-e52e-4e7c-9311-c7c50442d215">(moose/test/tests/interfacekernels/1d_interface/reaction_1D_steady.i)</a></p><p><a class="moose-source-filename tooltipped modal-trigger" href="#c9f10e37-cadb-4c1b-8929-fff39cc1e03a">(moose/test/tests/interfacekernels/1d_interface/reaction_1D_transient.i)</a></p></section><section class="scrollspy" id="458bba54-c862-4983-8c3d-f665080ed1dc" data-section-level="2" data-section-text="Example Input Syntax"><h2 id="example-input-syntax">Example Input Syntax</h2><pre style="max-height:350px;"><code class="language-moose">  [interface_reaction]
+    type = InterfaceReaction
+    variable = u
+    neighbor_var = &#x27;v&#x27;
+    boundary = &#x27;primary0_interface&#x27;
+    kf = 1 # Forward reaction rate coefficient
+    kb = 2 # Backward reaction rate coefficient
+  []</code></pre><a class="moose-source-filename tooltipped modal-trigger" href="#0c9474c4-f536-4f51-be01-7a4082e39fda">(moose/test/tests/interfacekernels/1d_interface/reaction_1D_steady.i)</a></section><section class="scrollspy" id="fca93708-b9d8-4393-ac30-b7bc0b1587e5" data-section-level="2" data-section-text="Input Parameters"><h2 id="input-parameters">Input Parameters</h2><section id="5d612ec4-3a8d-45b0-9afe-7ca7d91bebad" data-section-level="3" data-section-text="Required Parameters" data-details-open="open"><details class="moose-section-content" open="open"><ul class="collapsible" data-collapsible="expandable"><li><div class="collapsible-header"><span class="moose-parameter-name">kb</span><span class="moose-parameter-header-description">Backward reaction rate coefficient.</span></div><div class="collapsible-body"><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>Real</p><p class="moose-parameter-description-doc-unit"><span>Unit:</span>(no unit assumed)</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Backward reaction rate coefficient.</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">kf</span><span class="moose-parameter-header-description">Forward reaction rate coefficient.</span></div><div class="collapsible-body"><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>Real</p><p class="moose-parameter-description-doc-unit"><span>Unit:</span>(no unit assumed)</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Forward reaction rate coefficient.</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">neighbor_var</span><span class="moose-parameter-header-description">The variable on the other side of the interface.</span></div><div class="collapsible-body"><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>std::vector&lt;VariableName&gt;</p><p class="moose-parameter-description-doc-unit"><span>Unit:</span>(no unit assumed)</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>The variable on the other side of the interface.</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">variable</span><span class="moose-parameter-header-description">The name of the variable that this residual object operates on</span></div><div class="collapsible-body"><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>NonlinearVariableName</p><p class="moose-parameter-description-doc-unit"><span>Unit:</span>(no unit assumed)</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>The name of the variable that this residual object operates on</p></div></li></ul><summary><h3 data-details-open="open"><span class="moose-section-icon"></span>Required Parameters</h3></summary></details></section><section id="24b24d8d-4440-4aba-9b3b-d30833378f90" data-section-level="3" data-section-text="Optional Parameters" data-details-open="open"><details class="moose-section-content" open="open"><ul class="collapsible" data-collapsible="expandable"><li><div class="collapsible-header"><span class="moose-parameter-name">boundary</span><span class="moose-parameter-header-description">The list of boundaries (ids or names) from the mesh where this object applies</span></div><div class="collapsible-body"><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>std::vector&lt;BoundaryName&gt;</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>The list of boundaries (ids or names) from the mesh where this object applies</p></div></li></ul><summary><h3 data-details-open="open"><span class="moose-section-icon"></span>Optional Parameters</h3></summary></details></section><section id="4884fdf0-fc39-42b2-8631-42f1518ac02e" data-section-level="3" data-section-text="Contribution To Tagged Field Data Parameters" data-details-open="close"><details class="moose-section-content"><ul class="collapsible" data-collapsible="expandable"><li><div class="collapsible-header"><span class="moose-parameter-name">absolute_value_vector_tags</span><span class="moose-parameter-header-description">The tags for the vectors this residual object should fill with the absolute value of the residual contribution</span></div><div class="collapsible-body"><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>std::vector&lt;TagName&gt;</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>The tags for the vectors this residual object should fill with the absolute value of the residual contribution</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">extra_matrix_tags</span><span class="moose-parameter-header-description">The extra tags for the matrices this Kernel should fill</span></div><div class="collapsible-body"><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>std::vector&lt;TagName&gt;</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>The extra tags for the matrices this Kernel should fill</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">extra_vector_tags</span><span class="moose-parameter-header-description">The extra tags for the vectors this Kernel should fill</span></div><div class="collapsible-body"><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>std::vector&lt;TagName&gt;</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>The extra tags for the vectors this Kernel should fill</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">matrix_only</span><span class="moose-parameter-header-default">False</span><span class="moose-parameter-header-description">Whether this object is only doing assembly to matrices (no vectors)</span></div><div class="collapsible-body"><p class="moose-parameter-description-default"><span>Default:</span>False</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>bool</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Whether this object is only doing assembly to matrices (no vectors)</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">matrix_tags</span><span class="moose-parameter-header-default">system</span><span class="moose-parameter-header-description">The tag for the matrices this Kernel should fill</span></div><div class="collapsible-body"><p class="moose-parameter-description-default"><span>Default:</span>system</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>MultiMooseEnum</p><p class="moose-parameter-description-options"><span>Options:</span>nontime, system</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>The tag for the matrices this Kernel should fill</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">vector_tags</span><span class="moose-parameter-header-default">nontime</span><span class="moose-parameter-header-description">The tag for the vectors this Kernel should fill</span></div><div class="collapsible-body"><p class="moose-parameter-description-default"><span>Default:</span>nontime</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>MultiMooseEnum</p><p class="moose-parameter-description-options"><span>Options:</span>nontime, time</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>The tag for the vectors this Kernel should fill</p></div></li></ul><summary><h3 data-details-open="close"><span class="moose-section-icon"></span>Contribution To Tagged Field Data Parameters</h3></summary></details></section><section id="96db2246-b20d-4bf7-82d0-ff6daa88aac5" data-section-level="3" data-section-text="Advanced Parameters" data-details-open="close"><details class="moose-section-content"><ul class="collapsible" data-collapsible="expandable"><li><div class="collapsible-header"><span class="moose-parameter-name">control_tags</span><span class="moose-parameter-header-description">Adds user-defined labels for accessing object parameters via control logic.</span></div><div class="collapsible-body"><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>std::vector&lt;std::string&gt;</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Adds user-defined labels for accessing object parameters via control logic.</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">enable</span><span class="moose-parameter-header-default">True</span><span class="moose-parameter-header-description">Set the enabled status of the MooseObject.</span></div><div class="collapsible-body"><p class="moose-parameter-description-default"><span>Default:</span>True</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>bool</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>Yes</p><p class="moose-parameter-description"><span>Description:</span>Set the enabled status of the MooseObject.</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">implicit</span><span class="moose-parameter-header-default">True</span><span class="moose-parameter-header-description">Determines whether this object is calculated using an implicit or explicit form</span></div><div class="collapsible-body"><p class="moose-parameter-description-default"><span>Default:</span>True</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>bool</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Determines whether this object is calculated using an implicit or explicit form</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">seed</span><span class="moose-parameter-header-default">0</span><span class="moose-parameter-header-description">The seed for the master random number generator</span></div><div class="collapsible-body"><p class="moose-parameter-description-default"><span>Default:</span>0</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>unsigned int</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>The seed for the master random number generator</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">use_displaced_mesh</span><span class="moose-parameter-header-default">False</span><span class="moose-parameter-header-description">Whether or not this object should use the displaced mesh for computation. Note that in the case this is true but no displacements are provided in the Mesh block the undisplaced mesh will still be used.</span></div><div class="collapsible-body"><p class="moose-parameter-description-default"><span>Default:</span>False</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>bool</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>Whether or not this object should use the displaced mesh for computation. Note that in the case this is true but no displacements are provided in the Mesh block the undisplaced mesh will still be used.</p></div></li></ul><summary><h3 data-details-open="close"><span class="moose-section-icon"></span>Advanced Parameters</h3></summary></details></section><section id="53e7da69-14d5-44e4-98d3-afb389805e17" data-section-level="3" data-section-text="Residual And Jacobian Debug Output Parameters" data-details-open="close"><details class="moose-section-content"><ul class="collapsible" data-collapsible="expandable"></ul><summary><h3 data-details-open="close"><span class="moose-section-icon"></span>Residual And Jacobian Debug Output Parameters</h3></summary></details></section><section id="d6921939-377c-49f5-915d-4bd3b45bd8b5" data-section-level="3" data-section-text="Material Property Retrieval Parameters" data-details-open="close"><details class="moose-section-content"><ul class="collapsible" data-collapsible="expandable"><li><div class="collapsible-header"><span class="moose-parameter-name">prop_getter_suffix</span><span class="moose-parameter-header-description">An optional suffix parameter that can be appended to any attempt to retrieve/get material properties. The suffix will be prepended with a '_' character.</span></div><div class="collapsible-body"><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>MaterialPropertyName</p><p class="moose-parameter-description-doc-unit"><span>Unit:</span>(no unit assumed)</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>An optional suffix parameter that can be appended to any attempt to retrieve/get material properties. The suffix will be prepended with a '_' character.</p></div></li><li><div class="collapsible-header"><span class="moose-parameter-name">use_interpolated_state</span><span class="moose-parameter-header-default">False</span><span class="moose-parameter-header-description">For the old and older state use projected material properties interpolated at the quadrature points. To set up projection use the ProjectedStatefulMaterialStorageAction.</span></div><div class="collapsible-body"><p class="moose-parameter-description-default"><span>Default:</span>False</p><p class="moose-parameter-description-cpptype"><span>C++ Type:</span>bool</p><p class="moose-parameter-description-controllable"><span>Controllable:</span>No</p><p class="moose-parameter-description"><span>Description:</span>For the old and older state use projected material properties interpolated at the quadrature points. To set up projection use the ProjectedStatefulMaterialStorageAction.</p></div></li></ul><summary><h3 data-details-open="close"><span class="moose-section-icon"></span>Material Property Retrieval Parameters</h3></summary></details></section></section></section><div class="moose-modal modal" id="4f9d085e-ae95-4b13-a8e1-5927051ec1b6"><div class="modal-content"><h4>(moose/framework/src/interfacekernels/InterfaceReaction.C)</h4><pre style="max-height:350px;"><code class="language-cpp">// This file is part of the MOOSE framework
+// https://mooseframework.inl.gov
+//
+// All rights reserved, see COPYRIGHT for full restrictions
+// https://github.com/idaholab/moose/blob/master/COPYRIGHT
+//
+// Licensed under LGPL 2.1, please see LICENSE for details
+// https://www.gnu.org/licenses/lgpl-2.1.html
+
+#include &quot;InterfaceReaction.h&quot;
+
+registerMooseObject(&quot;MooseApp&quot;, InterfaceReaction);
+
+InputParameters
+InterfaceReaction::validParams()
+{
+  InputParameters params = InterfaceKernel::validParams();
+  params.addRequiredParam&lt;Real&gt;(&quot;kf&quot;, &quot;Forward reaction rate coefficient.&quot;);
+  params.addRequiredParam&lt;Real&gt;(&quot;kb&quot;, &quot;Backward reaction rate coefficient.&quot;);
+  params.addClassDescription(&quot;Implements a reaction to establish ReactionRate=k_f*u-k_b*v &quot;
+                             &quot;at interface.&quot;);
+  return params;
+}
+
+InterfaceReaction::InterfaceReaction(const InputParameters &amp; parameters)
+  : InterfaceKernel(parameters), _kf(getParam&lt;Real&gt;(&quot;kf&quot;)), _kb(getParam&lt;Real&gt;(&quot;kb&quot;))
+{
+}
+
+Real
+InterfaceReaction::computeQpResidual(Moose::DGResidualType type)
+{
+  Real r = 0;
+  switch (type)
+  {
+    // Move all the terms to the LHS to get residual, for primary domain
+    // Residual = kf*u - kb*v = kf*u - kb*v
+    // Weak form for primary domain is: (test, kf*u - kb*v)
+    case Moose::Element:
+      r = _test[_i][_qp] * (_kf * _u[_qp] - _kb * _neighbor_value[_qp]);
+      break;
+
+    // Similarly, weak form for secondary domain is: -(test, kf*u - kb*v),
+    // flip the sign because the direction is opposite.
+    case Moose::Neighbor:
+      r = -_test_neighbor[_i][_qp] * (_kf * _u[_qp] - _kb * _neighbor_value[_qp]);
+      break;
+  }
+  return r;
+}
+
+Real
+InterfaceReaction::computeQpJacobian(Moose::DGJacobianType type)
+{
+  Real jac = 0;
+  switch (type)
+  {
+    case Moose::ElementElement:
+      jac = _test[_i][_qp] * _kf * _phi[_j][_qp];
+      break;
+    case Moose::NeighborNeighbor:
+      jac = -_test_neighbor[_i][_qp] * -_kb * _phi_neighbor[_j][_qp];
+      break;
+    case Moose::NeighborElement:
+      jac = -_test_neighbor[_i][_qp] * _kf * _phi[_j][_qp];
+      break;
+    case Moose::ElementNeighbor:
+      jac = _test[_i][_qp] * -_kb * _phi_neighbor[_j][_qp];
+      break;
+  }
+  return jac;
+}
+</code></pre></div><div class="modal-footer"><a class="modal-close btn-flat">Close</a></div></div><div class="moose-modal modal" id="96162bbe-c916-4afc-a454-94bb505d2a68"><div class="modal-content"><h4>(moose/framework/include/interfacekernels/InterfaceReaction.h)</h4><pre style="max-height:350px;"><code class="language-cpp">// This file is part of the MOOSE framework
+// https://mooseframework.inl.gov
+//
+// All rights reserved, see COPYRIGHT for full restrictions
+// https://github.com/idaholab/moose/blob/master/COPYRIGHT
+//
+// Licensed under LGPL 2.1, please see LICENSE for details
+// https://www.gnu.org/licenses/lgpl-2.1.html
+
+#pragma once
+
+#include &quot;InterfaceKernel.h&quot;
+
+/**
+ * Implements a reaction to establish ReactionRate=k_f*u-k_b*v
+ * at interface.
+ */
+class InterfaceReaction : public InterfaceKernel
+{
+public:
+  static InputParameters validParams();
+
+  InterfaceReaction(const InputParameters &amp; parameters);
+
+protected:
+  virtual Real computeQpResidual(Moose::DGResidualType type) override;
+  virtual Real computeQpJacobian(Moose::DGJacobianType type) override;
+
+  /// Forward reaction rate coefficient
+  Real _kf;
+
+  /// Backward reaction rate coefficient
+  Real _kb;
+};
+</code></pre></div><div class="modal-footer"><a class="modal-close btn-flat">Close</a></div></div><div class="moose-modal modal" id="fd56d822-e52e-4e7c-9311-c7c50442d215"><div class="modal-content"><h4>(moose/test/tests/interfacekernels/1d_interface/reaction_1D_steady.i)</h4><pre style="max-height:350px;"><code class="language-moose"># Steady-state test for the InterfaceReaction kernel.
+#
+# Specie M transport from domain 1 (0&lt;=x&lt;=1) to domain 2 (1&lt;x&lt;=2),
+# u and v are concentrations in domain 1 and domain 2.
+#
+# Diffusion in both domains can be described by Ficks law and diffusion
+# kernel is applied.
+#
+# Specie M has different diffusity in different domains, here set as D1=4, D2=2.
+#
+# Dirichlet boundary conditions are applied, i.e., u(0)=1, v(2)=0
+#
+# At the interface consider the following
+#
+# (a) Fluxes are matched from both domains (InterfaceDiffusion kernel)
+#
+# (b) First-order reaction is R = kf*u - kb*v = 0
+#
+# This results in the interfacial conditions
+#
+# -D1 du = -D2 dv
+#   kf*u = kb*v
+#
+# Analytical solution is
+# u = -0.2*u+1,    0&lt;=u&lt;=1
+# v = -0.4*v+0.8,  1&lt;v&lt;=2
+
+[Mesh]
+  [gen]
+    type = GeneratedMeshGenerator
+    dim = 1
+    nx = 10
+    xmax = 2
+  []
+  [subdomain1]
+    input = gen
+    type = SubdomainBoundingBoxGenerator
+    bottom_left = &#x27;1.0 0 0&#x27;
+    block_id = 1
+    top_right = &#x27;2.0 1.0 0&#x27;
+  []
+  [interface]
+    type = SideSetsBetweenSubdomainsGenerator
+    input = &#x27;subdomain1&#x27;
+    primary_block = &#x27;0&#x27;
+    paired_block = &#x27;1&#x27;
+    new_boundary = &#x27;primary0_interface&#x27;
+  []
+[]
+
+[Variables]
+  [u]
+    order = FIRST
+    family = LAGRANGE
+    block = &#x27;0&#x27;
+  []
+  [v]
+    order = FIRST
+    family = LAGRANGE
+    block = &#x27;1&#x27;
+  []
+[]
+
+[Kernels]
+  [diff_u]
+    type = MatDiffusion
+    variable = u
+    block = &#x27;0&#x27;
+    diffusivity = D
+  []
+  [diff_v]
+    type = MatDiffusion
+    variable = v
+    block = &#x27;1&#x27;
+    diffusivity = D
+  []
+[]
+
+[InterfaceKernels]
+  [interface]
+    type = InterfaceDiffusion
+    variable = u
+    neighbor_var = &#x27;v&#x27;
+    boundary = &#x27;primary0_interface&#x27;
+    D = D
+    D_neighbor = D
+  []
+  [interface_reaction]
+    type = InterfaceReaction
+    variable = u
+    neighbor_var = &#x27;v&#x27;
+    boundary = &#x27;primary0_interface&#x27;
+    kf = 1 # Forward reaction rate coefficient
+    kb = 2 # Backward reaction rate coefficient
+  []
+[]
+
+[BCs]
+  [left]
+    type = DirichletBC
+    variable = u
+    boundary = &#x27;left&#x27;
+    value = 1
+  []
+  [right]
+    type = DirichletBC
+    variable = v
+    boundary = &#x27;right&#x27;
+    value = 0
+  []
+[]
+
+[Materials]
+  [block0]
+    type = GenericConstantMaterial
+    block = &#x27;0&#x27;
+    prop_names = &#x27;D&#x27;
+    prop_values = &#x27;4&#x27;
+  []
+  [block1]
+    type = GenericConstantMaterial
+    block = &#x27;1&#x27;
+    prop_names = &#x27;D&#x27;
+    prop_values = &#x27;2&#x27;
+  []
+[]
+
+[Preconditioning]
+  [smp]
+    type = SMP
+    full = true
+  []
+[]
+
+[Executioner]
+  type = Steady
+  solve_type = PJFNK
+  nl_rel_tol = 1e-10
+[]
+
+[Outputs]
+  print_linear_residuals = true
+  execute_on = &#x27;FINAL&#x27;
+  exodus = true
+  csv = true
+[]
+
+[Debug]
+  show_var_residual_norms = true
+[]
+
+[Postprocessors]
+  [elemental_error_u]
+    type = ElementL2Error
+    function = -0.2*x+1
+    variable = &#x27;u&#x27;
+    block = &#x27;0&#x27;
+  []
+  [elemental_error_v]
+    type = ElementL2Error
+    function = -0.4*x+0.8
+    variable = &#x27;v&#x27;
+    block = &#x27;1&#x27;
+  []
+[]
+</code></pre></div><div class="modal-footer"><a class="modal-close btn-flat">Close</a></div></div><div class="moose-modal modal" id="c9f10e37-cadb-4c1b-8929-fff39cc1e03a"><div class="modal-content"><h4>(moose/test/tests/interfacekernels/1d_interface/reaction_1D_transient.i)</h4><pre style="max-height:350px;"><code class="language-moose"># Transient-state test for the InterfaceReaction kernel.
+#
+# Same to steady-state, except the following
+#
+# Natural BCs are applied (i.e. NewmannBC h=0 at left and right)
+
+[Mesh]
+  [gen]
+    type = GeneratedMeshGenerator
+    dim = 1
+    nx = 10
+    xmax = 2
+  []
+  [subdomain1]
+    input = gen
+    type = SubdomainBoundingBoxGenerator
+    bottom_left = &#x27;1.0 0 0&#x27;
+    block_id = 1
+    top_right = &#x27;2.0 1.0 0&#x27;
+  []
+  [interface]
+    type = SideSetsBetweenSubdomainsGenerator
+    input = &#x27;subdomain1&#x27;
+    primary_block = &#x27;0&#x27;
+    paired_block = &#x27;1&#x27;
+    new_boundary = &#x27;primary0_interface&#x27;
+  []
+[]
+
+[Variables]
+  [u]
+    order = FIRST
+    family = LAGRANGE
+    block = &#x27;0&#x27;
+  []
+  [v]
+    order = FIRST
+    family = LAGRANGE
+    block = &#x27;1&#x27;
+  []
+[]
+
+[Kernels]
+  [diff_u]
+    type = MatDiffusion
+    diffusivity = D
+    variable = u
+    block = &#x27;0&#x27;
+  []
+  [diff_v]
+    type = MatDiffusion
+    diffusivity = D
+    variable = v
+    block = &#x27;1&#x27;
+  []
+  [diff_u_dt]
+    type = TimeDerivative
+    variable = u
+    block = &#x27;0&#x27;
+  []
+  [diff_v_dt]
+    type = TimeDerivative
+    variable = v
+    block = &#x27;1&#x27;
+  []
+  [source_u]
+    type = BodyForce
+    variable = u
+    block = &#x27;0&#x27;
+  []
+[]
+
+[InterfaceKernels]
+  [interface]
+    type = InterfaceDiffusion
+    variable = u
+    neighbor_var = &#x27;v&#x27;
+    boundary = &#x27;primary0_interface&#x27;
+    D = D
+    D_neighbor = D
+  []
+  [interface_reaction]
+    type = InterfaceReaction
+    variable = u
+    neighbor_var = &#x27;v&#x27;
+    boundary = &#x27;primary0_interface&#x27;
+    kf = 1 # Forward reaction rate coefficient
+    kb = 2 # Backward reaction rate coefficient
+  []
+[]
+
+[Materials]
+  [block0]
+    type = GenericConstantMaterial
+    block = &#x27;0&#x27;
+    prop_names = &#x27;D&#x27;
+    prop_values = &#x27;4&#x27;
+  []
+  [block1]
+    type = GenericConstantMaterial
+    block = &#x27;1&#x27;
+    prop_names = &#x27;D&#x27;
+    prop_values = &#x27;2&#x27;
+  []
+[]
+
+[Preconditioning]
+  [smp]
+    type = SMP
+    full = true
+  []
+[]
+
+[Executioner]
+  type = Transient
+  num_steps = 10
+  dt = 0.1
+  solve_type = NEWTON
+[]
+
+[Outputs]
+  exodus = true
+  print_linear_residuals = true
+[]
+
+[Debug]
+  show_var_residual_norms = true
+[]
+</code></pre></div><div class="modal-footer"><a class="modal-close btn-flat">Close</a></div></div><div class="moose-modal modal" id="0c9474c4-f536-4f51-be01-7a4082e39fda"><div class="modal-content"><h4>(moose/test/tests/interfacekernels/1d_interface/reaction_1D_steady.i)</h4><pre style="max-height:350px;"><code class="language-moose"># Steady-state test for the InterfaceReaction kernel.
+#
+# Specie M transport from domain 1 (0&lt;=x&lt;=1) to domain 2 (1&lt;x&lt;=2),
+# u and v are concentrations in domain 1 and domain 2.
+#
+# Diffusion in both domains can be described by Ficks law and diffusion
+# kernel is applied.
+#
+# Specie M has different diffusity in different domains, here set as D1=4, D2=2.
+#
+# Dirichlet boundary conditions are applied, i.e., u(0)=1, v(2)=0
+#
+# At the interface consider the following
+#
+# (a) Fluxes are matched from both domains (InterfaceDiffusion kernel)
+#
+# (b) First-order reaction is R = kf*u - kb*v = 0
+#
+# This results in the interfacial conditions
+#
+# -D1 du = -D2 dv
+#   kf*u = kb*v
+#
+# Analytical solution is
+# u = -0.2*u+1,    0&lt;=u&lt;=1
+# v = -0.4*v+0.8,  1&lt;v&lt;=2
+
+[Mesh]
+  [gen]
+    type = GeneratedMeshGenerator
+    dim = 1
+    nx = 10
+    xmax = 2
+  []
+  [subdomain1]
+    input = gen
+    type = SubdomainBoundingBoxGenerator
+    bottom_left = &#x27;1.0 0 0&#x27;
+    block_id = 1
+    top_right = &#x27;2.0 1.0 0&#x27;
+  []
+  [interface]
+    type = SideSetsBetweenSubdomainsGenerator
+    input = &#x27;subdomain1&#x27;
+    primary_block = &#x27;0&#x27;
+    paired_block = &#x27;1&#x27;
+    new_boundary = &#x27;primary0_interface&#x27;
+  []
+[]
+
+[Variables]
+  [u]
+    order = FIRST
+    family = LAGRANGE
+    block = &#x27;0&#x27;
+  []
+  [v]
+    order = FIRST
+    family = LAGRANGE
+    block = &#x27;1&#x27;
+  []
+[]
+
+[Kernels]
+  [diff_u]
+    type = MatDiffusion
+    variable = u
+    block = &#x27;0&#x27;
+    diffusivity = D
+  []
+  [diff_v]
+    type = MatDiffusion
+    variable = v
+    block = &#x27;1&#x27;
+    diffusivity = D
+  []
+[]
+
+[InterfaceKernels]
+  [interface]
+    type = InterfaceDiffusion
+    variable = u
+    neighbor_var = &#x27;v&#x27;
+    boundary = &#x27;primary0_interface&#x27;
+    D = D
+    D_neighbor = D
+  []
+  [interface_reaction]
+    type = InterfaceReaction
+    variable = u
+    neighbor_var = &#x27;v&#x27;
+    boundary = &#x27;primary0_interface&#x27;
+    kf = 1 # Forward reaction rate coefficient
+    kb = 2 # Backward reaction rate coefficient
+  []
+[]
+
+[BCs]
+  [left]
+    type = DirichletBC
+    variable = u
+    boundary = &#x27;left&#x27;
+    value = 1
+  []
+  [right]
+    type = DirichletBC
+    variable = v
+    boundary = &#x27;right&#x27;
+    value = 0
+  []
+[]
+
+[Materials]
+  [block0]
+    type = GenericConstantMaterial
+    block = &#x27;0&#x27;
+    prop_names = &#x27;D&#x27;
+    prop_values = &#x27;4&#x27;
+  []
+  [block1]
+    type = GenericConstantMaterial
+    block = &#x27;1&#x27;
+    prop_names = &#x27;D&#x27;
+    prop_values = &#x27;2&#x27;
+  []
+[]
+
+[Preconditioning]
+  [smp]
+    type = SMP
+    full = true
+  []
+[]
+
+[Executioner]
+  type = Steady
+  solve_type = PJFNK
+  nl_rel_tol = 1e-10
+[]
+
+[Outputs]
+  print_linear_residuals = true
+  execute_on = &#x27;FINAL&#x27;
+  exodus = true
+  csv = true
+[]
+
+[Debug]
+  show_var_residual_norms = true
+[]
+
+[Postprocessors]
+  [elemental_error_u]
+    type = ElementL2Error
+    function = -0.2*x+1
+    variable = &#x27;u&#x27;
+    block = &#x27;0&#x27;
+  []
+  [elemental_error_v]
+    type = ElementL2Error
+    function = -0.4*x+0.8
+    variable = &#x27;v&#x27;
+    block = &#x27;1&#x27;
+  []
+[]
+</code></pre></div><div class="modal-footer"><a class="modal-close btn-flat">Close</a></div></div></div><div class="col hide-on-med-and-down l2"><div class="toc-wrapper pin-top"><ul class="section table-of-contents"><li><a href="#a85d229f-1c08-49ed-9d19-89241dfb23c2" class="tooltipped" data-position="left" data-tooltip="Description">Description</a></li><li><a href="#458bba54-c862-4983-8c3d-f665080ed1dc" class="tooltipped" data-position="left" data-tooltip="Example Input Syntax">Example Input Syntax</a></li><li><a href="#fca93708-b9d8-4393-ac30-b7bc0b1587e5" class="tooltipped" data-position="left" data-tooltip="Input Parameters">Input Parameters</a></li></ul></div></div></div></div></main></div></body><script type="text/javascript" src="../../contrib/materialize/materialize.min.js"></script><script type="text/javascript" src="../../contrib/clipboard/clipboard.min.js"></script><script type="text/javascript" src="../../contrib/prism/prism.min.js"></script><script type="text/javascript" src="../../js/init.js"></script><script type="text/javascript" src="../../js/navigation.js"></script><script type="text/javascript" src="../../contrib/fuse/fuse.min.js"></script><script type="text/javascript" src="../../js/search_index.js"></script><script type="text/javascript" src="../../js/sqa_moose.js"></script><script type="text/javascript" src="../../js/moose_input_parser.js"></script>
